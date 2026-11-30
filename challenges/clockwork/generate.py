@@ -1,6 +1,6 @@
-import os,json,random
+import json,random
 from pathlib import Path
-flag=os.environ.get("FLAG","nanoCTF{configure_NANOCTF_FLAG}")
+flag="nanoCTF{signals_hide_in_plain_sight}"
 # Split flag into ordered fragments, then deliberately shuffle event arrival order.
 frags=[flag[i:i+4] for i in range(0,len(flag),4)]
 base=1796000000000
