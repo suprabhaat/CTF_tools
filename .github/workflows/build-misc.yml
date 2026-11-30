@@ -13,8 +13,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      FLAG: ${{ secrets.NANOCTF_FLAG || vars.NANOCTF_FLAG || 'nanoCTF{configure_NANOCTF_FLAG}' }}
     steps:
       - uses: actions/checkout@v4
       - name: Generate challenge artifacts
