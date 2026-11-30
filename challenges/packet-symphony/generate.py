@@ -1,6 +1,6 @@
-import os,struct,socket
+import struct,socket
 from pathlib import Path
-flag=os.environ.get("FLAG","nanoCTF{configure_NANOCTF_FLAG}")
+flag="nanoCTF{signals_hide_in_plain_sight}"
 out=Path("dist"); out.mkdir(exist_ok=True)
 # Classic little-endian PCAP, Ethernet + IPv4 + UDP. Packet times encode bits in delta microseconds.
 def checksum(data):
@@ -21,7 +21,6 @@ for bit in bits:
  eth=bytes.fromhex("0200000000010200000000020800")
  frame=eth+ip+udp
  packets.append((t,usec,frame))
-# PCAP global header: magic, v2.4, snaplen, Ethernet link type
 buf=bytearray(struct.pack("<IHHIIII",0xa1b2c3d4,2,4,0,0,65535,1))
 for sec,us,frame in packets: buf+=struct.pack("<IIII",sec,us,len(frame),len(frame))+frame
 (out/"packet-symphony.pcap").write_bytes(buf)
