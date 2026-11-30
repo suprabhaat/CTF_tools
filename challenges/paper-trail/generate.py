@@ -1,6 +1,5 @@
-import os
 from pathlib import Path
-flag=os.environ.get("FLAG","nanoCTF{configure_NANOCTF_FLAG}")
+flag="nanoCTF{signals_hide_in_plain_sight}"
 out=Path("dist"); out.mkdir(exist_ok=True)
 def esc(s): return s.replace("\\","\\\\").replace("(","\\(").replace(")","\\)")
 stream=b"BT /F1 18 Tf 72 740 Td (Quarterly Relay Maintenance Report) Tj /F1 11 Tf 0 -28 Td (All monitored systems reported nominal status.) Tj 0 -18 Td (This document was automatically generated for archival review.) Tj ET"
