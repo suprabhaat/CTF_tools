@@ -1,0 +1,33 @@
+name: Build NanoCTF misc artifacts
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'challenges/**'
+      - '.github/workflows/build-misc.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      FLAG: ${{ secrets.NANOCTF_FLAG || vars.NANOCTF_FLAG || 'nanoCTF{configure_NANOCTF_FLAG}' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate challenge artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for challenge in dead-air paper-trail clockwork packet-symphony; do
+            python3 "challenges/$challenge/generate.py"
+          done
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: nanoctf-misc-artifacts
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
