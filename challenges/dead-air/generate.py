@@ -1,7 +1,7 @@
-import os, math, wave, struct
+import math, wave, struct
 from pathlib import Path
 
-flag = os.environ.get("FLAG", "nanoCTF{configure_NANOCTF_FLAG}")
+flag = "nanoCTF{signals_hide_in_plain_sight}"
 out = Path("dist"); out.mkdir(exist_ok=True)
 rate, bit_seconds = 22050, 0.16
 samples = []
